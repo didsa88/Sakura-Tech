@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakura Tech — IT Solutions Singapore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0A0A0F;
+  --dark: #111118;
+  --dark2: #1A1A24;
+  --accent: #E8334A;
+  --accent2: #FF6B7A;
+  --white: #FFFFFF;
+  --gray: #8A8A9A;
+  --gray-light: #C4C4D4;
+  --border: rgba(255,255,255,0.08);
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+.cur{width:6px;height:6px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform 0.1s}
+.cur-ring{width:28px;height:28px;border:1px solid var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;opacity:0.4;transition:transform 0.5s ease,width 0.3s,height 0.3s}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:28px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s;
+}
+nav.scrolled{
+  background:rgba(10,10,15,0.95);
+  backdrop-filter:blur(20px);
+  padding:18px 60px;
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:var(--font-head);
+  font-size:20px;font-weight:700;
+  color:var(--white);text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent);
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{
+  font-size:13px;font-weight:400;letter-spacing:0.06em;
+  color:var(--gray);text-decoration:none;
+  transition:color 0.2s;text-transform:uppercase;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  background:var(--accent) !important;
+  color:var(--white) !important;
+  padding:10px 24px !important;
+  border-radius:4px !important;
+  font-weight:500 !important;
+  transition:background 0.2s,transform 0.2s !important;
+}
+.nav-cta:hover{background:#c8283e !important;transform:translateY(-1px) !important}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:160px 60px 100px;
+  position:relative;overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+.hero-glow{
+  position:absolute;top:-200px;right:-200px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle, rgba(232,51,74,0.15) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-300px;left:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle, rgba(232,51,74,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:32px;font-weight:500;
+}
+.hero-tag-line{width:40px;height:1px;background:var(--accent)}
+.hero-h1{
+  font-family:var(--font-head);
+  font-size:clamp(52px,7vw,108px);
+  font-weight:800;line-height:0.95;
+  letter-spacing:-0.03em;
+  max-width:900px;
+  margin-bottom:36px;
+}
+.hero-h1 .accent{color:var(--accent)}
+.hero-h1 .outline{
+  -webkit-text-stroke:1px rgba(255,255,255,0.3);
+  color:transparent;
+}
+.hero-sub{
+  font-size:17px;font-weight:300;line-height:1.8;
+  color:var(--gray);max-width:560px;margin-bottom:52px;
+}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.btn-red{
+  background:var(--accent);color:var(--white);
+  padding:16px 36px;font-family:var(--font-body);
+  font-size:14px;font-weight:600;letter-spacing:0.06em;
+  text-decoration:none;border-radius:4px;
+  transition:background 0.2s,transform 0.2s;
+  display:inline-block;cursor:none;
+  text-transform:uppercase;
+}
+.btn-red:hover{background:#c8283e;transform:translateY(-2px)}
+.btn-outline{
+  border:1px solid var(--border);color:var(--gray-light);
+  padding:16px 36px;font-size:14px;font-weight:400;
+  letter-spacing:0.06em;text-decoration:none;
+  border-radius:4px;transition:border-color 0.2s,color 0.2s;
+  display:inline-block;cursor:none;text-transform:uppercase;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,0.3);color:var(--white)}
+.hero-bottom{
+  margin-top:80px;padding-top:40px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;gap:60px;
+}
+.hero-stat-num{
+  font-family:var(--font-head);
+  font-size:40px;font-weight:700;color:var(--white);line-height:1;
+}
+.hero-stat-num span{color:var(--accent)}
+.hero-stat-label{font-size:12px;color:var(--gray);margin-top:6px;letter-spacing:0.04em;text-transform:uppercase}
+.hero-clients{display:flex;align-items:center;gap:16px;margin-left:auto}
+.hero-clients-label{font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:0.08em}
+.client-logos{display:flex;gap:24px;align-items:center}
+.client-logo{
+  font-family:var(--font-head);font-size:13px;font-weight:600;
+  color:rgba(255,255,255,0.2);letter-spacing:0.06em;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.client-logo:hover{color:rgba(255,255,255,0.5)}
+
+/* MARQUEE */
+.marquee-wrap{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:16px 0;overflow:hidden;
+  background:var(--dark);
+}
+.marquee-track{display:flex;gap:0;animation:mq 30s linear infinite;width:max-content}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.mq-item{
+  font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gray);padding:0 40px;white-space:nowrap;
+  display:flex;align-items:center;gap:40px;
+}
+.mq-item::after{content:'✦';font-size:8px;color:var(--accent);opacity:0.8}
+
+/* SECTIONS */
+section{padding:100px 60px}
+.s-tag{
+  font-size:11px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:20px;font-weight:500;
+  display:flex;align-items:center;gap:12px;
+}
+.s-tag::before{content:'';display:block;width:24px;height:1px;background:var(--accent)}
+.s-h2{
+  font-family:var(--font-head);
+  font-size:clamp(32px,4vw,58px);
+  font-weight:700;line-height:1.1;
+  letter-spacing:-0.02em;margin-bottom:20px;
+}
+.s-h2 .ac{color:var(--accent)}
+.s-lead{
+  font-size:16px;font-weight:300;line-height:1.8;
+  color:var(--gray);max-width:560px;margin-bottom:60px;
+}
+
+/* SERVICES */
+.services{background:var(--dark)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.svc-card{
+  background:var(--dark);padding:48px 36px;
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s ease;
+}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-card:hover{background:var(--dark2)}
+.svc-num{
+  font-family:var(--font-head);
+  font-size:64px;font-weight:800;color:rgba(232,51,74,0.08);
+  line-height:1;margin-bottom:24px;
+  transition:color 0.3s;
+}
+.svc-card:hover .svc-num{color:rgba(232,51,74,0.15)}
+.svc-title{font-family:var(--font-head);font-size:22px;font-weight:600;margin-bottom:14px}
+.svc-text{font-size:14px;font-weight:300;line-height:1.8;color:var(--gray)}
+.svc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.svc-tag{
+  font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+  background:rgba(232,51,74,0.1);color:var(--accent2);
+  padding:4px 10px;border-radius:2px;border:1px solid rgba(232,51,74,0.2);
+}
+
+/* NUMBERS */
+.numbers{background:var(--black)}
+.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.num-cell{
+  background:var(--black);padding:48px 36px;
+  text-align:center;
+  transition:background 0.3s;
+}
+.num-cell:hover{background:var(--dark)}
+.num-big{
+  font-family:var(--font-head);
+  font-size:56px;font-weight:800;color:var(--white);line-height:1;
+  margin-bottom:10px;
+}
+.num-big .ac{color:var(--accent)}
+.num-label{font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em}
+
+/* PROCESS */
+.process{background:var(--dark)}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;position:relative;margin-top:60px;
+}
+.process-steps::before{
+  content:'';position:absolute;top:28px;left:5%;right:5%;
+  height:1px;background:var(--border);z-index:0;
+}
+.proc-step{padding:0 24px;text-align:center;position:relative;z-index:1}
+.proc-num{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--black);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:14px;font-weight:700;
+  color:var(--gray);margin:0 auto 24px;
+  transition:border-color 0.3s,color 0.3s,background 0.3s;
+}
+.proc-step:hover .proc-num{
+  border-color:var(--accent);color:var(--accent);
+  background:rgba(232,51,74,0.1);
+}
+.proc-title{font-family:var(--font-head);font-size:17px;font-weight:600;margin-bottom:12px}
+.proc-text{font-size:13px;font-weight:300;line-height:1.7;color:var(--gray)}
+
+/* TESTIMONIALS */
+.testi{background:var(--black)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.testi-card{
+  background:var(--dark);padding:36px 32px;
+  border:1px solid var(--border);border-radius:4px;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.testi-card:hover{border-color:rgba(232,51,74,0.3);transform:translateY(-4px)}
+.testi-stars{color:var(--accent);font-size:12px;letter-spacing:3px;margin-bottom:20px}
+.testi-text{
+  font-size:15px;font-weight:300;line-height:1.8;
+  color:var(--gray-light);margin-bottom:28px;
+  font-style:italic;
+}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-av{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(232,51,74,0.15);border:1px solid rgba(232,51,74,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--accent);
+}
+.testi-name{font-size:14px;font-weight:500;color:var(--white)}
+.testi-meta{font-size:12px;color:var(--gray);margin-top:3px}
+
+/* CTA SECTION */
+.cta-section{
+  background:var(--dark);
+  text-align:center;padding:120px 60px;
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,51,74,0.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-section .s-h2{max-width:700px;margin:0 auto 20px}
+.cta-section .s-lead{margin:0 auto 48px;text-align:center}
+.cta-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.cta-note{font-size:13px;color:var(--gray);margin-top:20px}
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  border-top:1px solid var(--border);
+  padding:72px 60px 36px;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+  margin-bottom:60px;padding-bottom:48px;border-bottom:1px solid var(--border);
+}
+.footer-brand{
+  font-family:var(--font-head);font-size:24px;font-weight:700;
+  color:var(--white);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.footer-brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.footer-desc{font-size:13px;font-weight:300;line-height:1.8;color:var(--gray);max-width:280px}
+.footer-col-title{
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--white);margin-bottom:20px;font-weight:500;
+}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:12px}
+.footer-links a{
+  font-size:13px;font-weight:300;color:var(--gray);
+  text-decoration:none;transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--accent)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--gray);
+}
+.footer-legal{display:flex;gap:24px}
+.footer-legal a{color:var(--gray);text-decoration:none;transition:color 0.2s}
+.footer-legal a:hover{color:var(--white)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:18px 20px}
+  nav.scrolled{padding:14px 20px}
+  .nav-links{display:none}
+  section{padding:70px 20px}
+  .hero{padding:120px 20px 70px}
+  .hero-bottom{flex-wrap:wrap;gap:32px}
+  .hero-clients{margin-left:0;width:100%}
+  .services-grid{grid-template-columns:1fr}
+  .num-grid{grid-template-columns:1fr 1fr}
+  .process-steps{grid-template-columns:1fr 1fr;gap:32px}
+  .process-steps::before{display:none}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center}
+  .cta-section{padding:80px 20px}
+  footer{padding:60px 20px 32px}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    Sakura Tech
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#consult" class="nav-cta">Free Consultation</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-tag"><div class="hero-tag-line"></div>IT Solutions · Singapore</div>
+  <h1 class="hero-h1">
+    Digital<br>
+    <span class="outline">Transformation</span><br>
+    <span class="accent">Delivered.</span>
+  </h1>
+  <p class="hero-sub">We help Asian SMEs modernise their operations, secure their infrastructure, and scale with confidence — without the enterprise price tag.</p>
+  <div class="hero-actions">
+    <a href="#consult" class="btn-red">Get Free Consultation</a>
+    <a href="#services" class="btn-outline">Our Services</a>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-stat">
+      <div class="hero-stat-num">200<span>+</span></div>
+      <div class="hero-stat-label">SMEs transformed</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">98<span>%</span></div>
+      <div class="hero-stat-label">client retention</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">12<span>yr</span></div>
+      <div class="hero-stat-label">in Singapore market</div>
+    </div>
+    <div class="hero-clients">
+      <span class="hero-clients-label">Trusted by</span>
+      <div class="client-logos">
+        <span class="client-logo">NovaPay</span>
+        <span class="client-logo">AsiaLink</span>
+        <span class="client-logo">BridgeSG</span>
+        <span class="client-logo">Nexora</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="mq-item">Cloud Migration</span>
+    <span class="mq-item">Cybersecurity</span>
+    <span class="mq-item">IT Infrastructure</span>
+    <span class="mq-item">Digital Transformation</span>
+    <span class="mq-item">Network Solutions</span>
+    <span class="mq-item">Data Analytics</span>
+    <span class="mq-item">ERP Integration</span>
+    <span class="mq-item">24/7 Managed IT</span>
+    <span class="mq-item">Cloud Migration</span>
+    <span class="mq-item">Cybersecurity</span>
+    <span class="mq-item">IT Infrastructure</span>
+    <span class="mq-item">Digital Transformation</span>
+    <span class="mq-item">Network Solutions</span>
+    <span class="mq-item">Data Analytics</span>
+    <span class="mq-item">ERP Integration</span>
+    <span class="mq-item">24/7 Managed IT</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services reveal" id="services">
+  <div class="s-tag">What we do</div>
+  <h2 class="s-h2">End-to-end IT<br>for <span class="ac">growing</span> businesses.</h2>
+  <p class="s-lead">From infrastructure to security to digital transformation — we handle the technology so you can focus on the business.</p>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-num">01</div>
+      <div class="svc-title">Cloud & Infrastructure</div>
+      <div class="svc-text">Migrate to the cloud without disruption. We design, deploy, and manage scalable infrastructure on AWS, Azure, and Google Cloud — tailored for Asian SMEs.</div>
+      <div class="svc-tags">
+        <span class="svc-tag">AWS</span>
+        <span class="svc-tag">Azure</span>
+        <span class="svc-tag">Migration</span>
+        <span class="svc-tag">DevOps</span>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">02</div>
+      <div class="svc-title">Cybersecurity</div>
+      <div class="svc-text">Protect your business before a breach happens. End-to-end security audits, threat monitoring, employee training, and incident response — 24/7.</div>
+      <div class="svc-tags">
+        <span class="svc-tag">SOC 2</span>
+        <span class="svc-tag">Penetration Testing</span>
+        <span class="svc-tag">PDPA Compliance</span>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">03</div>
+      <div class="svc-title">Digital Transformation</div>
+      <div class="svc-text">Automate workflows, integrate your systems, and unlock data insights. We turn operational bottlenecks into competitive advantages.</div>
+      <div class="svc-tags">
+        <span class="svc-tag">ERP</span>
+        <span class="svc-tag">CRM</span>
+        <span class="svc-tag">Automation</span>
+        <span class="svc-tag">Analytics</span>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">04</div>
+      <div class="svc-title">Managed IT Support</div>
+      <div class="svc-text">Your outsourced IT team. We monitor, maintain, and support your entire environment — so your staff never has a bad tech day again.</div>
+      <div class="svc-tags">
+        <span class="svc-tag">Helpdesk</span>
+        <span class="svc-tag">24/7 Monitoring</span>
+        <span class="svc-tag">SLA Guaranteed</span>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">05</div>
+      <div class="svc-title">Network & Connectivity</div>
+      <div class="svc-text">Fast, reliable, secure networks for offices, warehouses, and remote teams. SD-WAN, VPN, and enterprise Wi-Fi designed for your footprint.</div>
+      <div class="svc-tags">
+        <span class="svc-tag">SD-WAN</span>
+        <span class="svc-tag">VPN</span>
+        <span class="svc-tag">Enterprise Wi-Fi</span>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">06</div>
+      <div class="svc-title">Data & AI Solutions</div>
+      <div class="svc-text">Turn your data into decisions. Business intelligence dashboards, predictive analytics, and AI tools built for medium-large company workflows.</div>
+      <div class="svc-tags">
+        <span class="svc-tag">Power BI</span>
+        <span class="svc-tag">AI Integration</span>
+        <span class="svc-tag">Data Warehouse</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers reveal" style="padding:0">
+  <div class="num-grid">
+    <div class="num-cell">
+      <div class="num-big">200<span class="ac">+</span></div>
+      <div class="num-label">SMEs Served</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-big">98<span class="ac">%</span></div>
+      <div class="num-label">Client Retention</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-big">4hr</div>
+      <div class="num-label">Avg Response Time</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-big">12<span class="ac">yr</span></div>
+      <div class="num-label">Singapore Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process reveal" id="process">
+  <div class="s-tag">How we work</div>
+  <h2 class="s-h2">From <span class="ac">audit</span> to<br>full implementation.</h2>
+  <p class="s-lead">No jargon, no surprises. A clear process from the first call to ongoing support.</p>
+  <div class="process-steps">
+    <div class="proc-step">
+      <div class="proc-num">01</div>
+      <div class="proc-title">Free Consultation</div>
+      <div class="proc-text">We assess your current setup, pain points, and goals. No commitment, no sales pressure — just honest advice.</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">02</div>
+      <div class="proc-title">IT Audit & Roadmap</div>
+      <div class="proc-text">A detailed review of your systems with a prioritised roadmap — quick wins first, long-term strategy second.</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">03</div>
+      <div class="proc-title">Implementation</div>
+      <div class="proc-text">Our engineers execute the plan with minimal disruption to your operations. We handle complexity so you don't have to.</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">04</div>
+      <div class="proc-title">Ongoing Support</div>
+      <div class="proc-text">Post-launch, we monitor, maintain, and evolve your environment — with a dedicated account manager and guaranteed SLAs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi reveal" id="testimonials">
+  <div class="s-tag">Client stories</div>
+  <h2 class="s-h2">What our clients<br><span class="ac">actually</span> say.</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Sakura migrated our entire infrastructure to AWS in three weeks with zero downtime. Our IT costs dropped 40% and performance doubled."</p>
+      <div class="testi-author">
+        <div class="testi-av">RK</div>
+        <div>
+          <div class="testi-name">Raymond Koh</div>
+          <div class="testi-meta">CEO · AsiaLink Logistics, Singapore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"We passed our SOC 2 audit first time, entirely thanks to the cybersecurity work Sakura did. Their team understands the Singapore compliance landscape deeply."</p>
+      <div class="testi-author">
+        <div class="testi-av">ML</div>
+        <div>
+          <div class="testi-name">Michelle Lim</div>
+          <div class="testi-meta">COO · NovaPay Fintech, Singapore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"As a 200-person manufacturer, we were running on outdated systems. Sakura's ERP integration transformed how we operate — it paid for itself in 6 months."</p>
+      <div class="testi-author">
+        <div class="testi-av">TW</div>
+        <div>
+          <div class="testi-name">Thomas Wong</div>
+          <div class="testi-meta">Managing Director · BridgeSG Manufacturing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" id="consult">
+  <div class="s-tag" style="justify-content:center"><span>Start here</span></div>
+  <h2 class="s-h2">Ready to modernise<br>your <span class="ac">IT?</span></h2>
+  <p class="s-lead">Book a free 45-minute consultation with our senior engineers. We'll audit your current setup and give you an honest, actionable report — no strings attached.</p>
+  <div class="cta-actions">
+    <a href="mailto:hello@sakuratech.sg" class="btn-red">Book Free Consultation</a>
+    <a href="tel:+6561234567" class="btn-outline">+65 6123 4567</a>
+  </div>
+  <p class="cta-note">Usually responds within 2 hours · Serving Singapore, Malaysia & beyond</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand"><div class="footer-brand-dot"></div>Sakura Tech</div>
+      <p class="footer-desc">IT solutions and digital transformation for Asian SMEs. Trusted by 200+ businesses across Singapore, Malaysia, and the region.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Cloud & Infrastructure</a></li>
+        <li><a href="#services">Cybersecurity</a></li>
+        <li><a href="#services">Digital Transformation</a></li>
+        <li><a href="#services">Managed IT Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#testimonials">Case Studies</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">hello@sakuratech.sg</a></li>
+        <li><a href="#">+65 6123 4567</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">71 Robinson Road, Singapore</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sakura Tech Pte Ltd · Singapore · UEN 202512345A</span>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">PDPA Compliance</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function anim(){
+  cur.style.transform=`translate(${mx-3}px,${my-3}px)`;
+  rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;
+  ring.style.transform=`translate(${rx-14}px,${ry-14}px)`;
+  requestAnimationFrame(anim);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='44px';ring.style.height='44px';ring.style.opacity='0.8'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='28px';ring.style.height='28px';ring.style.opacity='0.4'});
+});
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>40)});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
